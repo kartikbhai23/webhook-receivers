@@ -52,6 +52,10 @@ updates:
     directory: /fastapi
     schedule:
       interval: weekly
+    # The receivers are tested on Python 3.12, so the image stays on it.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker
     directory: /gin
     schedule:
